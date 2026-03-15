@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>豪華郵輪密室殺人案｜星辰號</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet" crossorigin="anonymous">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- 頂部資訊欄 -->
+        <header id="game-header">
+            <h1 class="game-title">星辰號密室殺人事件</h1>
+            <div class="status-bar">
+                <span id="turn-counter">回合：<span class="highlight">1</span></span>
+                <span id="clue-counter">線索：<span class="highlight">0</span>/15</span>
+            </div>
+        </header>
+
+        <!-- 主要故事與對話顯示區 -->
+        <main id="story-panel" class="glass-panel">
+            <div id="story-text">
+                <!-- 遊戲初始文字將由 JS 渲染 -->
+            </div>
+            <div class="typing-indicator" id="typing-indicator" style="display: none;">
+                <span></span><span></span><span></span>
+            </div>
+        </main>
+
+        <!-- 玩家行動控制區 -->
+        <nav id="action-panel">
+            <button class="action-btn" data-action="investigate">1️⃣ 🔎 調查地點</button>
+            <button class="action-btn" data-action="question">2️⃣ 🗣️ 詢問角色</button>
+            <button class="action-btn" data-action="clues">3️⃣ 📁 查看線索</button>
+            <button class="action-btn" data-action="review">4️⃣ 📝 整理情報</button>
+            <button class="action-btn danger-btn" data-action="deduce">5️⃣ ⚖️ 推理犯人</button>
+        </nav>
+    </div>
+
+    <!-- 通用互動彈窗 (選擇地點、人物、查看線索) -->
+    <div id="modal-overlay" class="hidden">
+        <div id="modal-content" class="glass-panel">
+            <header class="modal-header">
+                <h2 id="modal-title">選擇標題</h2>
+                <button id="modal-close" class="close-btn">&times;</button>
+            </header>
+            <div id="modal-body">
+                <!-- 選項或線索清單將動態生成於此 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 推理犯人專案彈窗 -->
+    <div id="deduce-overlay" class="hidden">
+        <div id="deduce-content" class="glass-panel danger-panel">
+            <header class="modal-header">
+                <h2>指認真兇</h2>
+                <button id="deduce-close" class="close-btn">&times;</button>
+            </header>
+            <div class="deduce-body">
+                <p class="warning-text">請注意：你只有一次指出真相的機會。一旦確認指認，遊戲將進入結局。</p>
+                <div class="form-group">
+                    <label for="suspect-select">1. 你認為真兇是誰？</label>
+                    <select id="suspect-select">
+                        <option value="" disabled selected>請選擇嫌疑人...</option>
+                        <!-- 選項由 JS 生成 -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="clue-select">2. 關鍵決定性證據是？</label>
+                    <select id="clue-select">
+                        <option value="" disabled selected>請選擇決定性線索...</option>
+                        <!-- 選項由 JS 生成 (僅顯示玩家已收集的線索) -->
+                    </select>
+                </div>
+                <button id="confirm-deduce-btn" class="action-btn danger-btn" disabled>確認指認</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
